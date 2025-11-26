@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Converter App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .app-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+        }
+        
+        .input-section, .output-section {
+            margin-bottom: 25px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #6a11cb;
+        }
+        
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .char-count {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 6px;
+            background-color: #f0f0f0;
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        button.convert-btn {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+        }
+        
+        button.convert-btn:hover {
+            background: linear-gradient(to right, #3a00b0, #7a1dc2);
+        }
+        
+        button.copy-btn {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: white;
+        }
+        
+        button.copy-btn:hover {
+            background: linear-gradient(to right, #009982, #86b935);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-buttons button {
+            flex: 1;
+        }
+        
+        .output-section textarea {
+            background-color: #f9f9f9;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #f5f5f5;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .controls {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text Converter App</h1>
+            <p class="app-description">Transform your text with various conversion options. Enter your text, choose a conversion type, and get instant results.</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <div class="section-title">
+                    <h2>Input Text</h2>
+                    <span class="char-count">Characters: <span id="input-count">0</span></span>
+                </div>
+                <textarea id="input-text" placeholder="Enter your text here..."></textarea>
+            </div>
+            
+            <div class="controls">
+                <button data-convert="uppercase">UPPERCASE</button>
+                <button data-convert="lowercase">lowercase</button>
+                <button data-convert="titlecase">Title Case</button>
+                <button data-convert="sentencecase">Sentence case</button>
+                <button data-convert="camelcase">camelCase</button>
+                <button data-convert="pascalcase">PascalCase</button>
+                <button data-convert="snakecase">snake_case</button>
+                <button data-convert="kebabcase">kebab-case</button>
+                <button data-convert="invertcase">iNVERT cASE</button>
+                <button data-convert="alternating">AlTeRnAtInG cAsE</button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="convert-btn" id="convert-btn">Convert Text</button>
+                <button class="copy-btn" id="copy-btn">Copy Output</button>
+            </div>
+            
+            <div class="output-section">
+                <div class="section-title">
+                    <h2>Converted Text</h2>
+                    <span class="char-count">Characters: <span id="output-count">0</span></span>
+                </div>
+                <textarea id="output-text" readonly placeholder="Your converted text will appear here..."></textarea>
+            </div>
+        </div>
+        
+        <footer>
+            <p>TEXT CONVERTER APP &copy; 2025 |DEVELOPED BY SHAHAB RAJPER</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputText = document.getElementById('input-text');
+            const outputText = document.getElementById('output-text');
+            const inputCount = document.getElementById('input-count');
+            const outputCount = document.getElementById('output-count');
+            const convertBtn = document.getElementById('convert-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const controlButtons = document.querySelectorAll('.controls button');
+            
+            let selectedConversion = 'uppercase';
+            
+            // Update character count for input
+            inputText.addEventListener('input', function() {
+                inputCount.textContent = inputText.value.length;
+            });
+            
+            // Update character count for output
+            outputText.addEventListener('input', function() {
+                outputCount.textContent = outputText.value.length;
+            });
+            
+            // Set selected conversion type
+            controlButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    controlButtons.forEach(btn => btn.classList.remove('convert-btn'));
+                    this.classList.add('convert-btn');
+                    selectedConversion = this.getAttribute('data-convert');
+                });
+            });
+            
+            // Convert text based on selected conversion type
+            convertBtn.addEventListener('click', function() {
+                const text = inputText.value;
+                let convertedText = '';
+                
+                switch(selectedConversion) {
+                    case 'uppercase':
+                        convertedText = text.toUpperCase();
+                        break;
+                    case 'lowercase':
+                        convertedText = text.toLowerCase();
+                        break;
+                    case 'titlecase':
+                        convertedText = text.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+                        break;
+                    case 'sentencecase':
+                        convertedText = text.toLowerCase().replace(/(^\s*|[.!?]\s+)(\w)/g, (match, p1, p2) => p1 + p2.toUpperCase());
+                        break;
+                    case 'camelcase':
+                        convertedText = text.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (match, char) => char.toUpperCase());
+                        break;
+                    case 'pascalcase':
+                        convertedText = text.toLowerCase().replace(/(^\w|[^a-zA-Z0-9]+\w)/g, (match, char) => char.toUpperCase());
+                        break;
+                    case 'snakecase':
+                        convertedText = text.toLowerCase().replace(/\s+/g, '_');
+                        break;
+                    case 'kebabcase':
+                        convertedText = text.toLowerCase().replace(/\s+/g, '-');
+                        break;
+                    case 'invertcase':
+                        convertedText = text.split('').map(char => 
+                            char === char.toUpperCase() ? char.toLowerCase() : char.toUpperCase()
+                        ).join('');
+                        break;
+                    case 'alternating':
+                        convertedText = text.split('').map((char, index) => 
+                            index % 2 === 0 ? char.toLowerCase() : char.toUpperCase()
+                        ).join('');
+                        break;
+                    default:
+                        convertedText = text;
+                }
+                
+                outputText.value = convertedText;
+                outputCount.textContent = convertedText.length;
+            });
+            
+            // Copy output text to clipboard
+            copyBtn.addEventListener('click', function() {
+                if (outputText.value.trim() === '') {
+                    alert('No text to copy!');
+                    return;
+                }
+                
+                outputText.select();
+                document.execCommand('copy');
+                
+                // Visual feedback
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                copyBtn.style.background = 'linear-gradient(to right, #008e76, #7aad35)';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.background = 'linear-gradient(to right, #00b09b, #96c93d)';
+                }, 1500);
+            });
+            
+            // Initialize with uppercase button selected
+            document.querySelector('[data-convert="uppercase"]').classList.add('convert-btn');
+        });
+    </script>
+</body>
+</html>
